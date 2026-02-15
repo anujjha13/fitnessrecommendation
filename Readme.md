@@ -33,7 +33,10 @@ DTO to interact with external world ,now it will be easy to maintain only requir
                                                     | 
                                                   Database
 
+============================Annotations=========================
 
+1)  @CreationTimestamp for one time entry for Timestamp in db
+2)  @UpdateTimestamp for update time entry if alredy exist in db
 
 
 

@@ -33,8 +33,6 @@ public class UserService {
                 .email(request.getEmail())
                 .password(request.getPassword())
                 .gender(request.getGender())
-                .createdAt(LocalDateTime.now())
-                .updatedAt(LocalDateTime.now())
                 .build();
         return userRepository.save(user);
     }
