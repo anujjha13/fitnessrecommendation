@@ -8,6 +8,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -19,6 +22,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.hibernate.annotations.JdbcTypeCode;
 
 @Entity
+@Data //will work as @Getter and @Setter both.
+@NoArgsConstructor //when you don't require any argument constructor then you can use @NoArgsConstructor annotation to generate the no argument constructor. it is required by JPA to create the entity object when fetching the data from the database.
+@AllArgsConstructor //when you require all argument constructor then you can use @AllArgsConstructor annotation to generate the all argument constructor. it is required when you want to create the entity object with all the fields.
 public class Recommendation {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
