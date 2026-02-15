@@ -35,8 +35,8 @@ public class User {
     private String email;
     private String password;
     private String gender;
-    private double weight;
-    private double height;
+    // private double weight;
+    // private double height;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 

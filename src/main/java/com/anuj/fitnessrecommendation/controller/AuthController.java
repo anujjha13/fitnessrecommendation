@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import com.anuj.fitnessrecommendation.service.UserService;
+import com.anuj.fitnessrecommendation.dto.RegisterRequest;
+import com.anuj.fitnessrecommendation.dto.UserResponse;
 
 import lombok.RequiredArgsConstructor;
 
@@ -23,8 +25,9 @@ public class AuthController {
     // } //we can use @ArgConstructor annotation
 
     @PostMapping("/register")
-    public User register(@RequestBody User user){
-        return userService.register(user);
-        
+    public UserResponse register(@RequestBody RegisterRequest request){
+        User user =userService.register(request);
+
+        return new UserResponse(user.getId(), user.getFirstName(), user.getLastName(), user.getEmail(), user.getPassword(), user.getGender());
     }
 }

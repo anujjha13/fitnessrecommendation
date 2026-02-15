@@ -2,7 +2,10 @@ package com.anuj.fitnessrecommendation.service;
 
 import org.springframework.stereotype.Service;
 import com.anuj.fitnessrecommendation.Repository.UserRepository;
+import com.anuj.fitnessrecommendation.dto.RegisterRequest;
 import com.anuj.fitnessrecommendation.model.User;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 import lombok.RequiredArgsConstructor;
 
@@ -15,8 +18,16 @@ public class UserService {
     //     this.userRepository = userRepository;
     // }
 
-    public User register(User user) {
+    public User register(RegisterRequest request) {
         // Here you can add any validation or business logic before saving the user to the database
+        User user = new User();
+        user.setFirstName(request.getFirstName());
+        user.setLastName(request.getLastName());
+        user.setEmail(request.getEmail());
+        user.setPassword(request.getPassword());
+        user.setGender(request.getGender());
+        user.setCreatedAt(LocalDateTime.now());
+        user.setUpdatedAt(LocalDateTime.now());
         return userRepository.save(user);
     }
 }

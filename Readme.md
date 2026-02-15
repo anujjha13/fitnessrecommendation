@@ -10,3 +10,30 @@
 
     -> Flow can be from top to bottom or bottom to top 
 
+
+
+
+
+========================Why DTO is used ,how it will benefit from Model=====
+
+DTO (Data Trasnfer Object)
+
+
+-> Earlier what we have code is using Model as the db communication from service ,as well as external world but we don't want to use all fields and expose to external world ,so we will use
+DTO to interact with external world ,now it will be easy to maintain only required fields
+
+
+                                    RegisterRequest    UserResponse
+                                           |                |
+                                                Controller  
+                                                    |
+                                                  Service
+                                                    |
+                                                  Model(User)
+                                                    | 
+                                                  Database
+
+
+
+
+
